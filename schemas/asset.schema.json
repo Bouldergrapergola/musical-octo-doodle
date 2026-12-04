@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zek.asset/1",
+  "title": "ZEK asset metadata",
+  "description": "One record per placeable base asset or variant. All vectors are in asset space: metres, +Y up, +Z front, +X right, origin at the placement pivot. This is the coordinate space of the GLB.",
+  "type": "object",
+  "required": ["schema", "id", "name", "display_name", "package", "category", "subcategory", "version",
+               "description", "tags", "coordinate_system", "origin", "dimensions", "bounds", "geometry",
+               "materials", "textures", "collision", "placement", "interaction", "moving_parts", "files",
+               "variants", "minecraft", "license", "provenance", "known_limitations", "validation"],
+  "properties": {
+    "schema": {"const": "zek.asset/1"},
+    "id": {"type": "string", "pattern": "^zek:[a-z0-9_]+$"},
+    "name": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "display_name": {"type": "string", "minLength": 3},
+    "package": {"enum": ["ZEK-ARCHITECTURE", "ZEK-LOGISTICS", "ZEK-MACHINERY", "ZEK-VEHICLES", "ZEK-INTERIORS",
+                         "ZEK-INFRASTRUCTURE", "ZEK-DECAY", "ZEK-VEGETATION", "ZEK-FACILITIES", "ZEK-LIGHTING"]},
+    "category": {"enum": ["architecture", "logistics", "machinery", "vehicles", "interiors", "infrastructure",
+                          "decay", "vegetation", "facilities", "lighting"]},
+    "subcategory": {"type": "string"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "description": {"type": "string", "minLength": 20},
+    "tags": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "coordinate_system": {"type": "object", "required": ["unit", "up", "front"]},
+    "origin": {"type": "object", "required": ["definition", "position"]},
+    "dimensions": {"type": "object", "required": ["x", "y", "z"],
+                   "properties": {"x": {"type": "number", "exclusiveMinimum": 0},
+                                  "y": {"type": "number", "exclusiveMinimum": 0},
+                                  "z": {"type": "number", "exclusiveMinimum": 0}}},
+    "bounds": {"$ref": "#/$defs/box"},
+    "geometry": {
+      "type": "object",
+      "required": ["triangles", "material_slots", "parts", "lods"],
+      "properties": {
+        "triangles": {"type": "integer", "minimum": 1},
+        "material_slots": {"type": "integer", "minimum": 1},
+        "parts": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "required": ["name", "node", "pivot", "triangles", "bounds"],
+          "properties": {"pivot": {"$ref": "#/$defs/vec3"}, "bounds": {"$ref": "#/$defs/box"}}}},
+        "lods": {"type": "array"}
+      }
+    },
+    "materials": {"type": "object", "required": ["render_material", "base_materials"]},
+    "textures": {
+      "type": "object",
+      "required": ["albedo", "texel_density", "uv"],
+      "properties": {
+        "albedo": {"$ref": "#/$defs/texture"},
+        "albedo_standard": {"$ref": "#/$defs/texture"},
+        "orm": {"$ref": "#/$defs/texture"}
+      }
+    },
+    "wear_state": {"enum": ["clean", "used", "weathered", "damaged"]},
+    "variant_of": {"type": ["string", "null"]},
+    "variants": {"type": "array", "items": {"type": "string", "pattern": "^zek:[a-z0-9_]+$"}},
+    "collision": {
+      "type": "object",
+      "required": ["boxes", "footprint"],
+      "properties": {
+        "boxes": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/box"}, {"required": ["id"]}]}},
+        "footprint": {"type": "object", "required": ["min_xz", "max_xz"]}
+      }
+    },
+    "placement": {"type": "object", "required": ["anchor", "surface"]},
+    "interaction": {
+      "type": "object",
+      "required": ["anchors", "volumes"],
+      "properties": {
+        "anchors": {"type": "array", "items": {"type": "object", "required": ["id", "position", "facing"],
+                                               "properties": {"position": {"$ref": "#/$defs/vec3"},
+                                                              "facing": {"$ref": "#/$defs/vec3"}}}},
+        "volumes": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/box"}, {"required": ["id"]}]}}
+      }
+    },
+    "moving_parts": {"type": "array", "items": {
+      "type": "object",
+      "required": ["part", "node", "kind", "interaction_id", "pivot", "axis", "range_deg", "rest_deg"],
+      "properties": {"kind": {"enum": ["hinge", "slide"]}, "pivot": {"$ref": "#/$defs/vec3"},
+                     "axis": {"$ref": "#/$defs/vec3"},
+                     "range_deg": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}}},
+    "poses": {"type": "object"},
+    "files": {"type": "object", "required": ["generator", "source_blend", "glb", "thumbnail", "renders"]},
+    "minecraft": {"type": "object", "required": ["block_model_json", "renderer", "in_game_verified"]},
+    "license": {"type": "object", "required": ["id", "summary", "third_party_content"]},
+    "provenance": {"type": "object", "required": ["author", "method", "tools", "created"]},
+    "known_limitations": {"type": "array", "items": {"type": "string"}},
+    "validation": {"type": "object", "required": ["geometry_checks", "reimport"]}
+  },
+  "$defs": {
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "box": {"type": "object", "required": ["min", "max"],
+            "properties": {"min": {"$ref": "#/$defs/vec3"}, "max": {"$ref": "#/$defs/vec3"}}},
+    "texture": {"type": "object", "required": ["path", "size"],
+                "properties": {"path": {"type": "string"}, "size": {"type": "integer"}}}
+  }
+}

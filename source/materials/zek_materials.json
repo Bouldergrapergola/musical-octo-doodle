@@ -1,0 +1,57 @@
+{
+  "schema": "zek.material-library/1",
+  "note": "Base materials of ZEK-MATERIALS. `kind` selects the texture forge recipe; colours are sRGB hex. Wear amounts are multiplied by the wear-state preset of the asset.",
+  "wear_states": {
+    "clean":     {"chips": 0.15, "rust": 0.05, "grime": 0.25, "dust": 0.30, "scratches": 0.25, "fade": 0.3},
+    "used":      {"chips": 0.55, "rust": 0.30, "grime": 0.60, "dust": 0.60, "scratches": 0.70, "fade": 0.6},
+    "weathered": {"chips": 1.00, "rust": 1.00, "grime": 1.00, "dust": 1.00, "scratches": 1.00, "fade": 1.0},
+    "damaged":   {"chips": 1.60, "rust": 1.80, "grime": 1.30, "dust": 1.20, "scratches": 1.50, "fade": 1.2}
+  },
+  "materials": {
+    "paint_olive_worn": {
+      "display_name": "Painted steel, olive, worn",
+      "kind": "painted_metal",
+      "color": "#4E5B45", "fade_color": "#69735A", "primer": "#5C392D", "substrate": "#43474B",
+      "tone_variation": 0.07, "chips": 0.50, "rust": 0.45, "scratches": 0.55,
+      "roughness": 0.62, "metallic": 0.0
+    },
+    "paint_graphite_worn": {
+      "display_name": "Painted steel, graphite, worn",
+      "kind": "painted_metal",
+      "color": "#2D333B", "fade_color": "#434A52", "primer": "#5C392D", "substrate": "#4A4E53",
+      "tone_variation": 0.06, "chips": 0.72, "rust": 0.55, "scratches": 0.45,
+      "roughness": 0.58, "metallic": 0.0
+    },
+    "paint_interior_grey": {
+      "display_name": "Painted steel, interior grey-green",
+      "kind": "painted_metal",
+      "color": "#5C6258", "fade_color": "#6E7368", "primer": "#5C392D", "substrate": "#43474B",
+      "tone_variation": 0.05, "chips": 0.30, "rust": 0.20, "scratches": 0.80,
+      "roughness": 0.70, "metallic": 0.0
+    },
+    "steel_cast_dark": {
+      "display_name": "Cast steel, dark phosphate",
+      "kind": "bare_metal",
+      "color": "#3B3F43", "highlight": "#7C8187", "rust": 0.55, "mottle": 0.14, "tarnish": 0.35,
+      "roughness": 0.55, "metallic": 1.0
+    },
+    "steel_hardware_zinc": {
+      "display_name": "Zinc-plated steel hardware",
+      "kind": "bare_metal",
+      "color": "#62676D", "highlight": "#AEB3B9", "rust": 0.40, "mottle": 0.12, "tarnish": 0.55,
+      "roughness": 0.45, "metallic": 1.0
+    },
+    "aluminium_plate": {
+      "display_name": "Anodised aluminium data plate",
+      "kind": "bare_metal",
+      "color": "#9A9C9B", "highlight": "#C4C6C6", "rust": 0.0, "mottle": 0.04, "tarnish": 0.15,
+      "roughness": 0.40, "metallic": 1.0
+    },
+    "rubber_black": {
+      "display_name": "Moulded rubber, black",
+      "kind": "rubber",
+      "color": "#1C1E21", "highlight": "#34373B",
+      "roughness": 0.90, "metallic": 0.0
+    }
+  }
+}

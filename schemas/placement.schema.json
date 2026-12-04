@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zek.placement/1",
+  "title": "ZEK placement file",
+  "description": "Neutral, versioned list of asset placements for a map or composite kit. It is independent of the ZODIAC map schema, which was not available when this format was defined. Positions are world metres (1 unit = 1 block) in Minecraft axes: +X east, +Y up, +Z south. Rotation is applied about the asset placement pivot: yaw about +Y first, then pitch about +X, then roll about +Z, in degrees. At yaw 0 the asset front faces +Z (south).",
+  "type": "object",
+  "required": ["schema", "name", "placements"],
+  "properties": {
+    "schema": {"const": "zek.placement/1"},
+    "name": {"type": "string"},
+    "description": {"type": "string"},
+    "library_version": {"type": "string"},
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset", "asset_version", "position", "rotation"],
+        "additionalProperties": false,
+        "properties": {
+          "asset": {"type": "string", "pattern": "^zek:[a-z0-9_]+$"},
+          "asset_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+          "variant": {"type": ["string", "null"], "description": "Variant asset id, or null for the base asset."},
+          "position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "rotation": {
+            "type": "object",
+            "required": ["yaw"],
+            "additionalProperties": false,
+            "properties": {"yaw": {"type": "number"}, "pitch": {"type": "number", "default": 0},
+                           "roll": {"type": "number", "default": 0}}
+          },
+          "scale": {"type": "number", "exclusiveMinimum": 0, "default": 1,
+                    "description": "Uniform scale. Only allowed when the asset placement rules permit it."},
+          "anchor": {"type": "string", "default": "ground_center",
+                     "description": "Which asset anchor the position refers to."},
+          "pose": {"type": "string", "description": "Named pose from the asset metadata, e.g. open."},
+          "interaction_id": {"type": "string",
+                             "description": "Map-unique id the game binds to the asset's interaction anchors."},
+          "metadata": {"type": "object", "description": "Free-form map-specific data; ignored by ZEK tools."}
+        }
+      }
+    }
+  }
+}
