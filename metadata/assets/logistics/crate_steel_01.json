@@ -1,0 +1,608 @@
+{
+  "schema": "zek.asset/1",
+  "id": "zek:crate_steel_01",
+  "name": "crate_steel_01",
+  "display_name": "Steel Equipment Crate 01",
+  "package": "ZEK-LOGISTICS",
+  "category": "logistics",
+  "subcategory": "crates",
+  "version": "1.0.0",
+  "description": "Welded steel transport crate with stamped panels, flat-bar frame, cast corner caps, two draw latches, rear hinges and folding bail handles. Weathered olive paint over red-oxide primer. Lid opens on a real hinge pivot to reveal a painted interior.",
+  "tags": [
+    "crate",
+    "storage",
+    "container",
+    "steel",
+    "military",
+    "lootable",
+    "stackable"
+  ],
+  "coordinate_system": {
+    "space": "asset",
+    "unit": "metre",
+    "up": "+Y",
+    "front": "+Z",
+    "right": "+X",
+    "handedness": "right",
+    "note": "Identical to the GLB. 1 unit = 1 Minecraft block."
+  },
+  "origin": {
+    "definition": "ground_center",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "dimensions": {
+    "x": 0.99,
+    "y": 0.557,
+    "z": 0.6196
+  },
+  "bounds": {
+    "min": [
+      -0.495,
+      0.0,
+      -0.306
+    ],
+    "max": [
+      0.495,
+      0.557,
+      0.3136
+    ]
+  },
+  "geometry": {
+    "triangles": 2110,
+    "material_slots": 1,
+    "parts": [
+      {
+        "name": "body",
+        "node": "crate_steel_01__body",
+        "pivot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "triangles": 1066,
+        "bounds": {
+          "min": [
+            -0.495,
+            0.0,
+            -0.306
+          ],
+          "max": [
+            0.495,
+            0.405,
+            0.307
+          ]
+        }
+      },
+      {
+        "name": "handle_l",
+        "node": "crate_steel_01__handle_l",
+        "pivot": [
+          -0.481,
+          0.304,
+          0.0
+        ],
+        "triangles": 144,
+        "bounds": {
+          "min": [
+            -0.493,
+            0.198,
+            -0.1256
+          ],
+          "max": [
+            -0.469,
+            0.31006,
+            0.1256
+          ]
+        }
+      },
+      {
+        "name": "handle_r",
+        "node": "crate_steel_01__handle_r",
+        "pivot": [
+          0.481,
+          0.304,
+          0.0
+        ],
+        "triangles": 144,
+        "bounds": {
+          "min": [
+            0.469,
+            0.198,
+            -0.1256
+          ],
+          "max": [
+            0.493,
+            0.31006,
+            0.1256
+          ]
+        }
+      },
+      {
+        "name": "latch_l",
+        "node": "crate_steel_01__latch_l",
+        "pivot": [
+          -0.27,
+          0.373,
+          0.3
+        ],
+        "triangles": 76,
+        "bounds": {
+          "min": [
+            -0.302,
+            0.25157,
+            0.296
+          ],
+          "max": [
+            -0.238,
+            0.44,
+            0.3136
+          ]
+        }
+      },
+      {
+        "name": "latch_r",
+        "node": "crate_steel_01__latch_r",
+        "pivot": [
+          0.27,
+          0.373,
+          0.3
+        ],
+        "triangles": 76,
+        "bounds": {
+          "min": [
+            0.238,
+            0.25157,
+            0.296
+          ],
+          "max": [
+            0.302,
+            0.44,
+            0.3136
+          ]
+        }
+      },
+      {
+        "name": "lid",
+        "node": "crate_steel_01__lid",
+        "pivot": [
+          0.0,
+          0.396,
+          -0.297
+        ],
+        "triangles": 604,
+        "bounds": {
+          "min": [
+            -0.476,
+            0.4,
+            -0.296
+          ],
+          "max": [
+            0.476,
+            0.557,
+            0.307
+          ]
+        }
+      }
+    ],
+    "lods": []
+  },
+  "materials": {
+    "render_material": "zek_crate_steel_01",
+    "base_materials": [
+      {
+        "id": "paint_olive_worn",
+        "display_name": "Painted steel, olive, worn"
+      },
+      {
+        "id": "paint_graphite_worn",
+        "display_name": "Painted steel, graphite, worn"
+      },
+      {
+        "id": "steel_cast_dark",
+        "display_name": "Cast steel, dark phosphate"
+      },
+      {
+        "id": "steel_hardware_zinc",
+        "display_name": "Zinc-plated steel hardware"
+      },
+      {
+        "id": "rubber_black",
+        "display_name": "Moulded rubber, black"
+      },
+      {
+        "id": "paint_interior_grey",
+        "display_name": "Painted steel, interior grey-green"
+      },
+      {
+        "id": "aluminium_plate",
+        "display_name": "Anodised aluminium data plate"
+      }
+    ]
+  },
+  "textures": {
+    "albedo": {
+      "path": "textures/assets/logistics/crate_steel_01_albedo.png",
+      "size": 1024,
+      "tier": "high",
+      "note": "Ambient occlusion and wear are baked in; this is the game-visible map."
+    },
+    "albedo_standard": {
+      "path": "textures/assets/logistics/crate_steel_01_albedo_512.png",
+      "size": 512,
+      "tier": "standard",
+      "note": "Drop-in replacement with identical UVs."
+    },
+    "orm": {
+      "path": "textures/assets/logistics/crate_steel_01_orm.png",
+      "size": 1024,
+      "optional": true,
+      "channels": "R occlusion, G roughness, B metallic",
+      "note": "Only for PBR-capable renderers; not referenced by the GLB."
+    },
+    "texel_density": {
+      "unit": "texels per metre at the high tier",
+      "exterior": {
+        "p05": 265.1,
+        "median": 283.2,
+        "p95": 293.0
+      },
+      "reduced_density_faces": {
+        "p05": 141.6,
+        "median": 141.6,
+        "p95": 141.6
+      },
+      "surface_area_m2": 6.5413
+    },
+    "uv": {
+      "islands": 472,
+      "min_island_gap_px": 8.0,
+      "overlapping_texels": 0,
+      "coverage_percent": 40.52
+    },
+    "decals_baked": [
+      "detail_hinge_screws",
+      "detail_latch_lever",
+      "label_heavy_lift",
+      "label_inventory_tag",
+      "plate_helvark_data",
+      "stencil_depot_td04",
+      "stencil_depot_td04_small",
+      "stencil_helvark_transit_case",
+      "stencil_inventory_2291b"
+    ]
+  },
+  "wear_state": "weathered",
+  "variant_of": null,
+  "variants": [],
+  "collision": {
+    "note": "Single box over the shell and corner caps. Handles, latches and hinges (<= 35 mm) are deliberately left non-collidable.",
+    "boxes": [
+      {
+        "id": "shell",
+        "min": [
+          -0.472,
+          0.0,
+          -0.292
+        ],
+        "max": [
+          0.472,
+          0.557,
+          0.292
+        ]
+      }
+    ],
+    "footprint": {
+      "min_xz": [
+        -0.495,
+        -0.31
+      ],
+      "max_xz": [
+        0.495,
+        0.31
+      ]
+    }
+  },
+  "placement": {
+    "anchor": "ground_center",
+    "surface": "floor",
+    "grid": "free; fits a 1 x 1 block cell lengthwise with 7 mm clearance per end",
+    "stackable": "Feet land on the corner caps of an identical crate (stack pitch 0.557 m).",
+    "rotation": "any yaw; 90 degree steps recommended for stacks"
+  },
+  "interaction": {
+    "anchors": [
+      {
+        "id": "lid_open",
+        "position": [
+          0.0,
+          0.42,
+          0.33
+        ],
+        "facing": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "note": "Prompt anchor at the front seam; the player stands on the -Y side."
+      },
+      {
+        "id": "contents",
+        "position": [
+          0.0,
+          0.22,
+          0.0
+        ],
+        "facing": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "note": "Centre of the interior volume for loot presentation."
+      }
+    ],
+    "volumes": [
+      {
+        "id": "lid_open",
+        "min": [
+          -0.5,
+          0.0,
+          -0.32
+        ],
+        "max": [
+          0.5,
+          0.6,
+          0.36
+        ]
+      },
+      {
+        "id": "interior",
+        "min": [
+          -0.446,
+          0.049,
+          -0.266
+        ],
+        "max": [
+          0.446,
+          0.4,
+          0.266
+        ]
+      }
+    ]
+  },
+  "moving_parts": [
+    {
+      "part": "lid",
+      "node": "crate_steel_01__lid",
+      "kind": "hinge",
+      "interaction_id": "lid_open",
+      "pivot": [
+        0.0,
+        0.396,
+        -0.297
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        -105.0
+      ],
+      "rest_deg": 0.0,
+      "note": "Negative rotation about +X swings the lid up and back over the rear hinges."
+    },
+    {
+      "part": "latch_l",
+      "node": "crate_steel_01__latch_l",
+      "kind": "hinge",
+      "interaction_id": "latch_l_release",
+      "pivot": [
+        -0.27,
+        0.373,
+        0.3
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        115.0
+      ],
+      "rest_deg": 0.0,
+      "note": "Positive rotation swings the lever and wire loop outward; release before opening the lid. The rigid loop passes through the 4 mm hook lip mid-swing."
+    },
+    {
+      "part": "latch_r",
+      "node": "crate_steel_01__latch_r",
+      "kind": "hinge",
+      "interaction_id": "latch_r_release",
+      "pivot": [
+        0.27,
+        0.373,
+        0.3
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        115.0
+      ],
+      "rest_deg": 0.0,
+      "note": "Positive rotation swings the lever and wire loop outward; release before opening the lid. The rigid loop passes through the 4 mm hook lip mid-swing."
+    },
+    {
+      "part": "handle_l",
+      "node": "crate_steel_01__handle_l",
+      "kind": "hinge",
+      "interaction_id": "handle_l_grip",
+      "pivot": [
+        -0.481,
+        0.304,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "range_deg": [
+        0.0,
+        90.0
+      ],
+      "rest_deg": 0.0,
+      "note": "Bail handle hangs flat at rest and swings outward to carry."
+    },
+    {
+      "part": "handle_r",
+      "node": "crate_steel_01__handle_r",
+      "kind": "hinge",
+      "interaction_id": "handle_r_grip",
+      "pivot": [
+        0.481,
+        0.304,
+        0.0
+      ],
+      "axis": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "range_deg": [
+        0.0,
+        90.0
+      ],
+      "rest_deg": 0.0,
+      "note": "Bail handle hangs flat at rest and swings outward to carry."
+    }
+  ],
+  "poses": {
+    "closed": {},
+    "open": {
+      "lid": -100.0,
+      "latch_l": 115.0,
+      "latch_r": 115.0
+    }
+  },
+  "files": {
+    "generator": "source/generators/assets/logistics/crate_steel_01.py",
+    "source_blend": "source/blender/logistics/crate_steel_01.blend",
+    "glb": "exports/glb/logistics/crate_steel_01.glb",
+    "thumbnail": "previews/thumbnails/crate_steel_01.png",
+    "renders": [
+      "previews/studio/crate_steel_01/crate_steel_01_closeup_material.jpg",
+      "previews/studio/crate_steel_01/crate_steel_01_context_scale.jpg",
+      "previews/studio/crate_steel_01/crate_steel_01_front.jpg",
+      "previews/studio/crate_steel_01/crate_steel_01_minecraft_shading.jpg",
+      "previews/studio/crate_steel_01/crate_steel_01_open.jpg",
+      "previews/studio/crate_steel_01/crate_steel_01_side.jpg",
+      "previews/studio/crate_steel_01/crate_steel_01_three_quarter.jpg",
+      "previews/studio/crate_steel_01/crate_steel_01_three_quarter_rear.jpg",
+      "previews/studio/crate_steel_01/crate_steel_01_top.jpg"
+    ]
+  },
+  "minecraft": {
+    "block_model_json": "not_provided",
+    "renderer": "custom mesh renderer required (see docs/INTEGRATION-GUIDE.md)",
+    "in_game_verified": false
+  },
+  "license": {
+    "id": "LicenseRef-ZODIAC-Proprietary",
+    "summary": "Original work produced for the ZODIAC project. All rights reserved by the project owner.",
+    "third_party_content": []
+  },
+  "provenance": {
+    "author": "ZEK asset studio (autonomous production)",
+    "method": "Procedural generator authored for this asset; textures composed by the ZEK texture forge.",
+    "tools": [
+      "Blender 4.5.17 LTS",
+      "NumPy",
+      "SciPy",
+      "Pillow"
+    ],
+    "created": "2026-12-04"
+  },
+  "known_limitations": [
+    "No LOD mesh yet; 2,110 triangles is the only level.",
+    "No Minecraft block-model (Layer C) version; a custom mesh renderer is required.",
+    "Each latch is one rigid part: its wire loop passes through the 4 mm hook lip while swinging open.",
+    "Corner caps and feet overlap the ends of the lid edge angle and bottom rail, so a few faces are partly hidden.",
+    "Lettering under 20 mm cap height (data plate, inventory tag) is not legible, by design.",
+    "The mesh is an assembly of open shells and is not watertight; do not use it for boolean or physics-mesh work."
+  ],
+  "validation": {
+    "geometry_checks": {
+      "body": {
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "open_edges": 328,
+        "non_manifold_edges": 0,
+        "zero_area_faces": 0,
+        "duplicate_faces": 0,
+        "ngons": 40
+      },
+      "handle_l": {
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "zero_area_faces": 0,
+        "duplicate_faces": 0,
+        "ngons": 4
+      },
+      "handle_r": {
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "zero_area_faces": 0,
+        "duplicate_faces": 0,
+        "ngons": 4
+      },
+      "latch_l": {
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "open_edges": 8,
+        "non_manifold_edges": 0,
+        "zero_area_faces": 0,
+        "duplicate_faces": 0,
+        "ngons": 2
+      },
+      "latch_r": {
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "open_edges": 8,
+        "non_manifold_edges": 0,
+        "zero_area_faces": 0,
+        "duplicate_faces": 0,
+        "ngons": 2
+      },
+      "lid": {
+        "loose_vertices": 0,
+        "loose_edges": 0,
+        "open_edges": 172,
+        "non_manifold_edges": 0,
+        "zero_area_faces": 0,
+        "duplicate_faces": 0,
+        "ngons": 20
+      }
+    },
+    "reimport": {
+      "tolerance_m": 0.0001,
+      "assembled_bounds_drift_m": 0.0,
+      "max_pivot_drift_m": 0.0,
+      "max_part_bounds_drift_m": 0.0,
+      "issues": [],
+      "passed": true
+    }
+  }
+}

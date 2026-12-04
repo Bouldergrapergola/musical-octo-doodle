@@ -1,0 +1,95 @@
+{
+  "schema": "zek.review/1",
+  "asset": "zek:crate_steel_01",
+  "asset_version": "1.0.0",
+  "reviewer": "ZEK studio visual QA (rendered pixels inspected by the producing agent, 2026-12-04)",
+  "method": "Every listed render was opened and inspected as an image. Review renders are path-traced from the reimported GLB with back faces culled and nearest-neighbour texture filtering.",
+  "iterations": [
+    {
+      "iteration": 1,
+      "stage": "clay geometry gate (untextured, back faces shown in magenta)",
+      "views": ["three_quarter", "three_quarter_rear", "open", "underside"],
+      "findings": [
+        "Assembly, proportions, pivots and the open pose were correct; no inverted faces.",
+        "Chamfer faces took the wrong semantic material (olive strips on posts, caps and feet).",
+        "Stamped pans were too shallow to read; corner caps overhung the lid pan and left a gap; foot wraps left a sliver behind the rail chamfer.",
+        "Studio lighting overexposed the asset by roughly six times."
+      ],
+      "changes": [
+        "Chamfer faces now inherit the box material explicitly.",
+        "Pans deepened to 8 mm; lid pan moved inboard; caps carved against the sheet shell with a 4 mm skirt; foot wraps stop at the rail chamfer.",
+        "Light energy reduced."
+      ]
+    },
+    {
+      "iteration": 2,
+      "stage": "first textured pass",
+      "views": ["three_quarter", "closeup_material", "top"],
+      "findings": [
+        "First render was untextured white: the albedo path broke when the master file moved (pipeline defect, fixed).",
+        "Edge chipping formed a regular red dashed line along every edge.",
+        "Stencil erosion deleted whole letters; several labels were unreadable.",
+        "Zinc hardware and cast corners were flat and too bright.",
+        "UV packing wasted space: 31 % coverage, 246 texels per metre."
+      ],
+      "changes": [
+        "Chips are gated by low-frequency wear zones and mixed noise scales; primer darkened.",
+        "Decal wear is fine abrasion plus mild thinning instead of large erased patches.",
+        "Bare-metal recipe gained tarnish; narrower edge polish; darker zinc and cast colours.",
+        "Pack margin tuned: 40.5 % coverage, 283 texels per metre, 8 px island gap."
+      ]
+    },
+    {
+      "iteration": 3,
+      "stage": "full view set at draft resolution",
+      "views": ["front", "side", "three_quarter", "three_quarter_rear", "open", "context_scale", "minecraft_shading"],
+      "findings": [
+        "Edge wear on bands and the lid angle spread into wide horizontal smears.",
+        "Exterior run-off streaks also appeared on interior walls.",
+        "Scale mannequin was blown out to white.",
+        "Open pose driven from the published metadata was correct (lid, latches)."
+      ],
+      "changes": [
+        "Edge wear radius reduced to 8-15 mm.",
+        "Streaks are restricted to the named outer surface.",
+        "Mannequin albedo lowered."
+      ]
+    },
+    {
+      "iteration": 4,
+      "stage": "final 1024 px review set",
+      "views": ["front", "side", "three_quarter", "three_quarter_rear", "top", "closeup_material", "open", "context_scale", "minecraft_shading"],
+      "findings": [
+        "Latches read as plain plates from the front.",
+        "Small stencil lines were soft."
+      ],
+      "changes": [
+        "Baked stamped detail onto the latch levers (frame, slot, rivets) and hinge leaves (screws).",
+        "Decals are sampled at 1.6x texel density instead of 1.25x."
+      ]
+    }
+  ],
+  "final_assessment": {
+    "silhouette": "Pass. Reads as a framed steel transit crate from every angle; feet, corner caps, latches and handles break the box outline.",
+    "assembly": "Pass. No floating or exploded parts; lid, latches and handles sit on their hardware; open pose rotates about the hinge barrel.",
+    "proportions": "Pass. 0.99 x 0.62 x 0.557 m, knee height against the 1.8 m figure, one block long.",
+    "materials": "Pass. Olive sheet, graphite frame, cast corners, zinc hardware, rubber grip and aluminium plate are distinguishable without PBR.",
+    "texture_quality": "Pass with notes. Wear follows edges, ground contact and run-off paths. Texels are visible in the close-up by design (283 texels per metre, nearest filtering). Lines of small text alias and the inventory tag is only an abstract label.",
+    "detail_distribution": "Pass. Detail concentrates on the front, lid and hardware; large panels stay calm.",
+    "minecraft_suitability": "Pass for the custom-mesh path. The Minecraft-shading approximation keeps the form readable thanks to baked AO. Not verified in game. No block-model version."
+  },
+  "known_weaknesses": [
+    "Latch hardware is the least detailed element in close-up.",
+    "Hazard stripes and small lettering show aliasing at close range.",
+    "Lid fade blotches are soft and cloud-like when seen straight from above.",
+    "Review lighting is more flattering than Minecraft's flat lighting."
+  ],
+  "verdict": "PASS",
+  "owner_acceptance": {
+    "status": "PENDING",
+    "accepted": null,
+    "decided_by": null,
+    "date": null,
+    "notes": "Mandatory gate. Mass production is blocked until the owner accepts or requests changes."
+  }
+}

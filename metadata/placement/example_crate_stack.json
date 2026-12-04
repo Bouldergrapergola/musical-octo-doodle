@@ -1,0 +1,20 @@
+{
+  "schema": "zek.placement/1",
+  "name": "example_crate_stack",
+  "description": "Three flagship crates: two side by side on the floor, one stacked on the left crate and turned 180 degrees, and an opened crate nearby. Demonstrates position, yaw, pose and interaction ids.",
+  "library_version": "0.1.0",
+  "placements": [
+    {"asset": "zek:crate_steel_01", "asset_version": "1.0.0", "variant": null,
+     "position": [10.5, 64.0, 20.5], "rotation": {"yaw": 0}, "anchor": "ground_center",
+     "interaction_id": "example.crate.a"},
+    {"asset": "zek:crate_steel_01", "asset_version": "1.0.0", "variant": null,
+     "position": [11.6, 64.0, 20.5], "rotation": {"yaw": 0}, "anchor": "ground_center",
+     "interaction_id": "example.crate.b"},
+    {"asset": "zek:crate_steel_01", "asset_version": "1.0.0", "variant": null,
+     "position": [10.5, 64.557, 20.5], "rotation": {"yaw": 180}, "anchor": "ground_center",
+     "interaction_id": "example.crate.c", "metadata": {"note": "stack pitch is 0.557 m"}},
+    {"asset": "zek:crate_steel_01", "asset_version": "1.0.0", "variant": null,
+     "position": [12.9, 64.0, 21.2], "rotation": {"yaw": -25}, "anchor": "ground_center",
+     "pose": "open", "interaction_id": "example.crate.d"}
+  ]
+}
