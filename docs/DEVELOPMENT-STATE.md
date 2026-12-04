@@ -32,7 +32,13 @@ Approved visual standard: none yet. It becomes `zek:crate_steel_01` on acceptanc
 * Khronos glTF-Validator (Node) in `/opt/zek/node`.
 * Git and `gh` are available. Blockbench is not installed and is not needed.
 * Fabric toolchain probe: a minimal Minecraft 1.21.1 Fabric mod built with JDK 21, Gradle 8.12
-  and fabric-loom 1.10.5. No client was launched.
+  and fabric-loom 1.10.5. No client was launched. The probe project lived in `/tmp` and is
+  not part of this repository.
+* The probe installed `openjdk-21-jdk-headless` with apt, which made Java 21 the system
+  default in this sandbox (Java 17 is still installed). JDK 21 and Gradle are not installed by
+  `tools/setup_env.py`; add them there when the first Fabric showcase or Layer C work starts.
+* For an in-game check, `xvfb` and Mesa (`libgl1-mesa-dri`) are available from apt but were
+  not installed, and a client run with a development session was not tried.
 * `python3 tools/setup_env.py` reinstalls all of the above. `tools/validation/pipeline_smoke_test.py`
   proves create, material, UV, bake, render, export and reimport in one run.
 
