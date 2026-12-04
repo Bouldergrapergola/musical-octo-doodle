@@ -62,7 +62,7 @@ def blender_stage(stage, asset_path, views=None):
 
 def to_asset_space(v):
     """Blender (Z up, front -Y) -> asset space (Y up, front +Z), the space of the GLB."""
-    return [round(v[0], 5), round(v[2], 5), round(-v[1], 5) + 0.0]
+    return [round(v[0], 5) + 0.0, round(v[2], 5) + 0.0, round(-v[1], 5) + 0.0]
 
 
 def box_to_asset_space(lo, hi):
