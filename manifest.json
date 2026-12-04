@@ -1,0 +1,45 @@
+{
+  "schema": "zek.manifest/1",
+  "library": "ZODIAC ENVIRONMENT KIT",
+  "abbreviation": "ZEK",
+  "library_version": "0.1.0",
+  "target": "Minecraft Java Edition 1.21.1 + Fabric",
+  "units": "1 unit = 1 metre = 1 block; asset space +Y up, +Z front",
+  "counts": {
+    "base_assets": 1,
+    "variants": 0,
+    "base_materials": 7,
+    "decals": 7,
+    "composite_kits": 0
+  },
+  "assets": [
+    {
+      "id": "zek:crate_steel_01",
+      "version": "1.0.0",
+      "display_name": "Steel Equipment Crate 01",
+      "package": "ZEK-LOGISTICS",
+      "category": "logistics",
+      "subcategory": "crates",
+      "status": "VISUALLY_REVIEWED",
+      "owner_acceptance": "PENDING",
+      "minecraft_format_validated": false,
+      "in_game_verified": false,
+      "variant_of": null,
+      "wear_state": "weathered",
+      "triangles": 2110,
+      "dimensions": {
+        "x": 0.99,
+        "y": 0.557,
+        "z": 0.6196
+      },
+      "metadata": "metadata/assets/logistics/crate_steel_01.json",
+      "glb": "exports/glb/logistics/crate_steel_01.glb",
+      "thumbnail": "previews/thumbnails/crate_steel_01.png",
+      "sha256": {
+        "exports/glb/logistics/crate_steel_01.glb": "7b134a4c7cb047b3037e33a5304c9fa14b59fa2883b6546ffef78dc50d830fa8",
+        "source/blender/logistics/crate_steel_01.blend": "5e6b9ec2b78eef7f1470b4a7f9622128690264c594a1a242b903c89082b0ea9e",
+        "textures/assets/logistics/crate_steel_01_albedo.png": "1e1938be49fa8430ca04b06d1e691d43d2732f4bbd3b1a0c19f0ebc7b445b760"
+      }
+    }
+  ]
+}
